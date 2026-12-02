@@ -44,6 +44,36 @@ Changing a `--json` field means updating
 `tests/test_cli_contract.py`; removing or renaming one bumps
 `report.JSON_CONTRACT`.
 
+## Workflow
+
+Development happens in this repository. Bugs and proposals: GitHub
+Issues; security problems: privately, see [SECURITY.md](SECURITY.md).
+
+1. Open or pick an issue; create a branch from `main`.
+2. Change code, tests and documents together; add a line under
+   `## [Unreleased]` in `CHANGELOG.md` for anything a user notices.
+3. `tests/run.sh` and `tools/check-licences.py .`.
+4. `tools/update-manifest.py` (CI compares `.public-manifest.json` with
+   the tracked files), then commit.
+5. Open a pull request; CI (`.github/workflows/ci.yml`) must be green
+   before merging into `main`. `main` accepts no force-push.
+
+## Releases
+
+1. On a branch: set the version in `engine/sako_theme/__init__.py` and
+   `packaging/arch/PKGBUILD` (`pkgver`; reset `pkgrel=1`); rename
+   `## [Unreleased]` to `## [X.Y.Z] — YYYY-MM-DD` in `CHANGELOG.md`
+   (a test checks that the three agree); bump the version of every
+   component whose manifest or files changed; `tools/update-manifest.py`.
+2. Pull request, green CI, merge.
+3. On `main`: `tools/make-dist.sh` (twice: the SHA-256 must not change),
+   `cd dist && makepkg`, `tools/check-package.sh dist/*.pkg.tar.zst`,
+   `sha256sum sako-os-theme-X.Y.Z.tar.gz *.pkg.tar.zst > SHA256SUMS`.
+   The CI run of `main` builds the same archive; compare its checksum.
+4. Tag `vX.Y.Z` on the merged commit, push the tag, wait for its CI, then
+   create the GitHub Release with the archive, both packages and
+   `SHA256SUMS`, notes from the changelog entry.
+
 ## Pull requests
 
 - Small, focused changes with tests; `tests/run.sh` must pass.

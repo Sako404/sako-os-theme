@@ -1,6 +1,6 @@
 {
  "format": 1,
- "source_date_epoch": 1796224093,
+ "source_date_epoch": 1796224102,
  "files": [
   {
    "path": ".github/workflows/ci.yml",
@@ -19,7 +19,7 @@
   },
   {
    "path": "CONTRIBUTING.md",
-   "sha256": "b7dba0d379c60ba0ec4d2a129e7b8ce9d29bf861c17c61d1d466443d8e94ab44",
+   "sha256": "d0c97a4a209871d5438e816080cde295807706e644c95829eb66e1f6267c9fe2",
    "mode": "0o644"
   },
   {
@@ -691,6 +691,11 @@
    "path": "tools/preview_widgets.py",
    "sha256": "45e2fc5539a70a25207cd8ca64e9b34e8c384d3596aae8c88ca6dcc453e47774",
    "mode": "0o644"
+  },
+  {
+   "path": "tools/update-manifest.py",
+   "sha256": "5890071d84dd0ec09f8f861c97046b24706b5630d1d6ea299b20a6769681c78e",
+   "mode": "0o755"
   }
  ]
 }
