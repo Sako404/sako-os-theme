@@ -80,3 +80,24 @@ note = "No figurative trade mark search was made (D7, accepted risk)."
 
 # A private-edition logo is never part of this repository: it is read in
 # place from the path in ~/.config/sako-os-theme/local.toml ([logo] svg).
+
+[[asset]]
+path = "docs/images/lock-screen.png"
+origin = "screenshot of SAKO OS Theme 1.0.0 in a test virtual machine (test account, 2026-12-02); shows the SAKO wallpaper on KDE's Breeze lock screen; processed by tools/gen_readme_art.py shot"
+licence = "CC-BY-SA-4.0"
+third_party = "KDE Plasma user interface (Breeze, LGPL)"
+status = "approved"
+
+[[asset]]
+path = "docs/images/login.png"
+origin = "screenshot of SAKO OS Theme 1.0.0 in a test virtual machine (test accounts only, 2026-12-02); Plasma Login Manager greeter with the SAKO wallpaper; processed by tools/gen_readme_art.py shot"
+licence = "CC-BY-SA-4.0"
+third_party = "KDE Plasma user interface (Breeze, LGPL)"
+status = "approved"
+
+[[asset]]
+path = "docs/images/*"
+origin = "README banner and social preview drawn by tools/gen_readme_art.py art from the logo, the circuit wallpaper and tokens; screenshots of SAKO OS Theme 1.0.0 in a test virtual machine (test account, no personal data, 2026-12-02) processed by tools/gen_readme_art.py shot. All show the SAKO logo or the app icon"
+licence = "LicenseRef-SAKO-Brand"
+third_party = "screenshots show KDE Plasma, Breeze, Konsole and CachyOS user interface and launcher icons, which keep their own licences and marks"
+status = "approved"

@@ -1,6 +1,6 @@
 {
  "format": 1,
- "source_date_epoch": 1796235713,
+ "source_date_epoch": 1796235829,
  "files": [
   {
    "path": ".github/workflows/ci.yml",
@@ -44,7 +44,7 @@
   },
   {
    "path": "README.md",
-   "sha256": "3536656fef6c991dc5319515406a9aac44a678c3e080f5a0c04e10b9ad2f142e",
+   "sha256": "8756e484250e4bde88176ec8ece0e13db9742fe957c04764004f3ac05bf38baa",
    "mode": "0o644"
   },
   {
@@ -59,7 +59,7 @@
   },
   {
    "path": "assets/LICENSES.toml",
-   "sha256": "c8d6ab0e2fce45fb547e79655083f273d4727fc1f27bd579b232df470f9ab111",
+   "sha256": "1ed27c05a11fcb39fa8b9887ee570ba2ac7f905d91c56f60c2223dfac53db145",
    "mode": "0o644"
   },
   {
@@ -358,6 +358,56 @@
    "mode": "0o644"
   },
   {
+   "path": "docs/images/banner.png",
+   "sha256": "ade0601a7d06220b3ec206218dbe5a62c7bc11f553d4ef7e5f866eb0aed68d45",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/images/boot-splash.png",
+   "sha256": "2b9a5f32104e147c54b21fd94533875519f70b232361fc714d212f15c24f2e8a",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/images/desktop.png",
+   "sha256": "90d3abb950ad01133138d4a2223ef1c1b413e1186b950c78e4e41139274073f0",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/images/lock-screen.png",
+   "sha256": "6d690582444e9f0f447115a5c5395bdf987f55e42f8513fb32f64715631c7e43",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/images/login.png",
+   "sha256": "7c5fd6ec4a071a25319e0e3560786d5e3b66fd484a85c611a872dca7c2737da7",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/images/logout.png",
+   "sha256": "8caa7bcb2fe5b65455b02a51b073bcbc14ff572e0951fa05e545bc2c7d71e0ef",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/images/manager-backups.png",
+   "sha256": "7a66e2f8b4575d0961009dc0cee0f9242eb9b2d6a8ecc03f0859f51240672911",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/images/manager-desktop.png",
+   "sha256": "8bb443bcf5d5f1e493f24bf9cae06359475734549412d2f368920a996614f260",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/images/manager-terminal.png",
+   "sha256": "2b9d57202c8c1f302cf0c2016424e43bb8649c7aa6f9f3715d615f551a5e7c3f",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/images/social-preview.png",
+   "sha256": "fcb9d6a1dd6d0469586ca1f13dcf3f816559e084f301baf0ad13add521026bdf",
+   "mode": "0o644"
+  },
+  {
    "path": "docs/recovery/LOGIN.md",
    "sha256": "fa72e89c0af4697fc81ae9bc1f374f22af53e8f996c956b847b05f2765c77603",
    "mode": "0o644"
@@ -650,6 +700,11 @@
   {
    "path": "tools/gen_icons.py",
    "sha256": "47170fc64c8e56b75d9dd9b5a97a8f8273c4dc665f5fd515035513cd2c4b3ef2",
+   "mode": "0o755"
+  },
+  {
+   "path": "tools/gen_readme_art.py",
+   "sha256": "41eecdcaf1f7989bc583b1da040dd2e087d513c2cdf0db46342aad3eeaf9ce84",
    "mode": "0o755"
   },
   {
