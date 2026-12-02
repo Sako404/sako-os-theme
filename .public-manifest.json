@@ -1,10 +1,10 @@
 {
  "format": 1,
- "source_date_epoch": 1796223067,
+ "source_date_epoch": 1796224093,
  "files": [
   {
    "path": ".github/workflows/ci.yml",
-   "sha256": "e7d91368b30492b326964ef0c7e2e7a6df3f1b0aacfae980ec3b0ded08fa196b",
+   "sha256": "6b9a44d628f17842b98e3d10888ae424670c284be08b0ba1027ced1375b19978",
    "mode": "0o644"
   },
   {
