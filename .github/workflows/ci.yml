@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# CI for SAKO OS Theme. Runs in an Arch Linux container (the target is
+# CachyOS/Arch with KDE Plasma 6). Nothing here needs a desktop session or
+# root on a real system: every suite isolates HOME, XDG_* and D-Bus.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # SAKO Terminal Theme release the integration test runs against.
+  TERMINAL_THEME_REF: v1.1.0
+
+jobs:
+  tests:
+    name: tests, checks, package
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install dependencies
+        run: |
+          pacman -Syu --noconfirm --needed git base-devel python kconfig plasma-workspace breeze librsvg \
+            imagemagick dbus pyside6 kirigami qqc2-desktop-style plasma-desktop shellcheck fish starship
+      - uses: actions/checkout@v4
+      - name: Licences and SPDX
+        run: python3 -I tools/check-licences.py .
+      - name: Public tree (inventory, secrets, metadata, links)
+        run: python3 -I tools/check-public-tree.py . --repo
+      - name: ShellCheck
+        run: shellcheck tools/*.sh tests/run.sh
+      - uses: actions/checkout@v4
+        with:
+          repository: Sako404/sako-terminal-theme
+          ref: ${{ env.TERMINAL_THEME_REF }}
+          path: .ci/terminal-theme
+      - name: Unprivileged build user
+        run: |
+          useradd -m builder
+          chown -R builder: "$GITHUB_WORKSPACE"
+      - name: Test suites (offscreen GUI, sandboxed helpers, real SAKO Terminal Theme)
+        run: |
+          su builder -c 'cd "$GITHUB_WORKSPACE" && QT_QPA_PLATFORM=offscreen \
+            SAKO_TEST_TERMINAL_THEME="$GITHUB_WORKSPACE/.ci/terminal-theme" tests/run.sh'
+      - name: Release archive and packages
+        run: |
+          su builder -c 'cd "$GITHUB_WORKSPACE" && tools/make-dist.sh && cd dist && makepkg --noconfirm --nodeps -f'
+      - name: Package contents
+        run: su builder -c 'cd "$GITHUB_WORKSPACE" && tools/check-package.sh dist/sako-os-theme-*.pkg.tar.zst dist/sako-theme-manager-*.pkg.tar.zst'
+      - name: Reproducible archive
+        run: |
+          su builder -c 'cd "$GITHUB_WORKSPACE" && sum1=$(cut -d" " -f1 dist/SHA256SUMS) && rm dist/*.tar.gz \
+            && tools/make-dist.sh >/dev/null && test "$sum1" = "$(cut -d" " -f1 dist/SHA256SUMS)"'
+      - name: Checksums of every artefact
+        run: cd dist && sha256sum sako-os-theme-*.tar.gz *.pkg.tar.zst > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate
+          path: |
+            dist/*.tar.gz
+            dist/*.pkg.tar.zst
+            dist/SHA256SUMS
+          retention-days: 14

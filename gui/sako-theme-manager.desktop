@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Installed by the sako-theme-manager package (packaging/arch/PKGBUILD) to
+# /usr/share/applications; Exec is the /usr/bin symlink, Icon the hicolor name.
+[Desktop Entry]
+Type=Application
+Name=SAKO Theme Manager
+GenericName=Appearance Manager
+Comment=Plan, apply and restore the SAKO OS Theme for KDE Plasma
+Exec=sako-theme-manager
+Icon=sako-theme-manager
+Categories=Qt;KDE;Settings;DesktopSettings;
+Keywords=theme;appearance;colours;wallpaper;splash;SAKO;
+StartupNotify=true
+StartupWMClass=sako-theme-manager

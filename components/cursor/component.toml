@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+id = "cursor"
+name = "Breeze cursors"
+description = "Switches the pointer to KDE's packaged Breeze cursors (SVG, sharp at fractional scaling). Ships no assets."
+scope = "user"
+version = "0.1.0"
+optional = true
+notes = [
+  "Cosmetic: replaces a cursor theme only for palette consistency; no usability problem was found with the current one.",
+  "plasma-apply-cursortheme also updates GTK cursor settings; restore re-runs it with the previous theme.",
+]
+
+[requires]
+tools = ["plasma-apply-cursortheme"]
+icon_themes = ["breeze_cursors"]
+
+[[action]]
+tool = "plasma-apply-cursortheme"
+args = ["breeze_cursors"]
+
+[capture]
+keys = [{ file = "kcminputrc", group = ["Mouse"], key = "cursorSize" }]
+files = ["config:kcminputrc", "config:gtk-3.0/settings.ini", "config:gtk-4.0/settings.ini", "config:xsettingsd/xsettingsd.conf"]
+
+[restore.action]
+tool = "plasma-apply-cursortheme"
+arg_from = { file = "kcminputrc", group = ["Mouse"], key = "cursorTheme" }
+
+[verify]
+keys = [{ file = "kcminputrc", group = ["Mouse"], key = "cursorTheme", equals = "breeze_cursors" }]

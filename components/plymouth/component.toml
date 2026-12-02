@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+id = "plymouth"
+name = "SAKO boot splash (Plymouth)"
+description = "Plymouth theme 'sako' on the built-in two-step module: SAKO logo and a thin progress line. System scope: built here, installed only with 'sudo sako-theme system plymouth apply'."
+scope = "system"
+version = "0.1.0"
+notes = [
+  "Never part of 'install --all': the user-level engine refuses system components.",
+  "Installing changes the initramfs of one kernel only; read docs/recovery/PLYMOUTH.md first.",
+  "Uses the approved public logo (concept A); the private-edition logo is not used at boot.",
+]
+
+[requires]
+tools = ["rsvg-convert"]
+
+[system]
+helper = "plymouth"
+
+[[render]]
+template = "sako.plymouth.in"
+output = "plymouth/sako/sako.plymouth"
+
+# Logo on a transparent canvas whose centre is the progress line's centre;
+# size and gap come from the [splash] tokens (same values as the KDE splash).
+[[render]]
+template = "assets:source/sako-logo.svg.in"
+output = "plymouth/sako/watermark.png"
+layout = "splash-watermark"
+
+[[render]]
+template = "box.svg.in"
+output = "plymouth/sako/box.png"
+rasterize = [[420, 74]]
+
+[[render]]
+template = "entry.svg.in"
+output = "plymouth/sako/entry.png"
+rasterize = [[305, 34]]
+
+[[render]]
+template = "bullet.svg.in"
+output = "plymouth/sako/bullet.png"
+rasterize = [[10, 10]]
+
+[[render]]
+template = "lock.svg.in"
+output = "plymouth/sako/lock.png"
+rasterize = [[35, 34]]
+
+[[render]]
+template = "capslock.svg.in"
+output = "plymouth/sako/capslock.png"
+rasterize = [[24, 28]]

@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+id = "wallpapers"
+name = "SAKO wallpapers"
+description = "Original SAKO circuit wallpaper as a KDE wallpaper package (16:10 and 16:9, up to 5K), set on all desktops."
+scope = "user"
+version = "0.1.0"
+notes = [
+  "Plasma picks the closest size per monitor from the package.",
+  "Restore puts back each desktop's previous wallpaper through the plasmashell scripting API, only if a SAKO wallpaper is still set.",
+]
+
+[requires]
+tools = ["plasma-apply-wallpaperimage", "dbus-send"]
+# rsvg-convert and magick are build-time only; build.py reports them if a
+# raster actually has to be rendered (release archives ship the images).
+
+[[render]]
+template = "metadata.json.in"
+output = "wallpapers/SAKO-OS/metadata.json"
+
+[[render]]
+template = "sako-circuit-16x10.svg.in"
+output = "wallpapers/SAKO-OS/contents/images/{w}x{h}.jpg"
+rasterize = [[2560, 1600], [1920, 1200], [3840, 2400]]
+
+[[render]]
+template = "sako-circuit-16x9.svg.in"
+output = "wallpapers/SAKO-OS/contents/images/{w}x{h}.jpg"
+rasterize = [[1920, 1080], [2560, 1440], [3840, 2160], [5120, 2880]]
+
+[[asset]]
+src = "build:wallpapers/SAKO-OS"
+dest = "data:wallpapers/SAKO-OS"
+kind = "dir"
+
+[[action]]
+tool = "plasma-apply-wallpaperimage"
+args = ["data:wallpapers/SAKO-OS"]
+
+[capture]
+plasma_wallpapers = true
+files = ["config:plasma-org.kde.plasma.desktop-appletsrc"]
+
+[verify]
+files = ["data:wallpapers/SAKO-OS/metadata.json"]

@@ -1,0 +1,696 @@
+{
+ "format": 1,
+ "source_date_epoch": 1796223067,
+ "files": [
+  {
+   "path": ".github/workflows/ci.yml",
+   "sha256": "e7d91368b30492b326964ef0c7e2e7a6df3f1b0aacfae980ec3b0ded08fa196b",
+   "mode": "0o644"
+  },
+  {
+   "path": ".gitignore",
+   "sha256": "581b765bd4ba69dd383fd725fc2f51378a6bdd7f4b9b076f338f81c086366162",
+   "mode": "0o644"
+  },
+  {
+   "path": "CHANGELOG.md",
+   "sha256": "0b227a62da1a1b8507b6cfdcfdd158d5b77fd6d4d8bf0fee4c580aff05b4eb2a",
+   "mode": "0o644"
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "sha256": "b7dba0d379c60ba0ec4d2a129e7b8ce9d29bf861c17c61d1d466443d8e94ab44",
+   "mode": "0o644"
+  },
+  {
+   "path": "LICENSE",
+   "sha256": "8d56b405468aad11f87ab5763f901e276e08d9646ff5c8481b1762b6b789e9ed",
+   "mode": "0o644"
+  },
+  {
+   "path": "LICENSES/AGPL-3.0-or-later.txt",
+   "sha256": "8d56b405468aad11f87ab5763f901e276e08d9646ff5c8481b1762b6b789e9ed",
+   "mode": "0o644"
+  },
+  {
+   "path": "LICENSES/CC-BY-SA-4.0.txt",
+   "sha256": "cde7883b9050a1104f4ac19a1572aafd6e5d7323b68351aaf51fbf4beba54966",
+   "mode": "0o644"
+  },
+  {
+   "path": "LICENSES/LicenseRef-SAKO-Brand.txt",
+   "sha256": "b4d864f88c35bb986eb6211780a9c9c0859654605c09dc3cd772145ae16f8ab9",
+   "mode": "0o644"
+  },
+  {
+   "path": "README.md",
+   "sha256": "3536656fef6c991dc5319515406a9aac44a678c3e080f5a0c04e10b9ad2f142e",
+   "mode": "0o644"
+  },
+  {
+   "path": "SECURITY.md",
+   "sha256": "b2b9b1d1a6dacbe54105be57c66631a6b4a4a968151f8bf24cc5928630bf5650",
+   "mode": "0o644"
+  },
+  {
+   "path": "TRADEMARKS.md",
+   "sha256": "547ff73ba77e2884adf02927bfc0ac02e60e2029fd2e459fc108c382fc694a4d",
+   "mode": "0o644"
+  },
+  {
+   "path": "assets/LICENSES.toml",
+   "sha256": "c8d6ab0e2fce45fb547e79655083f273d4727fc1f27bd579b232df470f9ab111",
+   "mode": "0o644"
+  },
+  {
+   "path": "assets/icons/sako-theme-manager-16.svg.in",
+   "sha256": "eb7672ba9564ea4b53168e28679b25374be37b2de2e9a399d7eccca18b090c00",
+   "mode": "0o644"
+  },
+  {
+   "path": "assets/icons/sako-theme-manager-22.svg.in",
+   "sha256": "1ade5265b2f1ca60fa0d44ff8bd57e2d781f5a3b5f4f8950ff54b32bdeb97b24",
+   "mode": "0o644"
+  },
+  {
+   "path": "assets/icons/sako-theme-manager-24.svg.in",
+   "sha256": "ca04641e38ed6fe58ed7cc95a77534365750554e2fb46b4e14fa9e892d065e1d",
+   "mode": "0o644"
+  },
+  {
+   "path": "assets/icons/sako-theme-manager-32.svg.in",
+   "sha256": "f569ccc3eba61ce6c1536c1fb89f5e79fe35d557b7d0b212c915b29486ef3ef0",
+   "mode": "0o644"
+  },
+  {
+   "path": "assets/icons/sako-theme-manager-48.svg.in",
+   "sha256": "3604e565e6dc9d5226a1ec2a652d8c406c7fde4473b4c0c3a4729aaaf58cb042",
+   "mode": "0o644"
+  },
+  {
+   "path": "assets/icons/sako-theme-manager-symbolic-16.svg.in",
+   "sha256": "ffa623ebf8304ef1cb6a7f6011e51c612f731411267425e4d203a158779a2d36",
+   "mode": "0o644"
+  },
+  {
+   "path": "assets/icons/sako-theme-manager-symbolic-22.svg.in",
+   "sha256": "87bdd678ebce7c66c575c4142913d650af107cf466676958253f60a30d9be837",
+   "mode": "0o644"
+  },
+  {
+   "path": "assets/icons/sako-theme-manager-symbolic-24.svg.in",
+   "sha256": "c9c96c4c6b2f4d9d004bfc4685811490468785899f65ce75cb7103c7c5da7b3b",
+   "mode": "0o644"
+  },
+  {
+   "path": "assets/icons/sako-theme-manager.svg.in",
+   "sha256": "66544dd96e7a55948a7d6922bc366154ccd034572f7eab74155751fda3c4fead",
+   "mode": "0o644"
+  },
+  {
+   "path": "assets/source/sako-logo.svg.in",
+   "sha256": "89a5f8eae24c0d717086571dff06421b3572555ef0835eb92df1733e76c7a181",
+   "mode": "0o644"
+  },
+  {
+   "path": "bin/sako-theme",
+   "sha256": "d3c31de108f1f73d917f2fc5bcec386b2fbc30be76b9d5276e5c85e60413f447",
+   "mode": "0o755"
+  },
+  {
+   "path": "bin/sako-theme-manager",
+   "sha256": "f6d1a2a542b2bd0f7037e8ac4d70a6898315f0aa30443c2bf8f79f7bb31ac14b",
+   "mode": "0o755"
+  },
+  {
+   "path": "components/colors/SAKO.colors.in",
+   "sha256": "0f2db3ea63ab562cd5469a436e427cbf3b6d27934c1ee9da91dd43d53fbc5f2c",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/colors/component.toml",
+   "sha256": "098314c4f9cd06e56a50bff7a1cb9c8912350de71b79d148839eb387a75cc85d",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/cursor/component.toml",
+   "sha256": "38257da9fcd3fadc4a103c60e8ed5e092f1355f859fcdeaa415d9f38594e93de",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/fonts/component.toml",
+   "sha256": "c40c7fa17eb2623acff8c82a14d48a7db4a9e36c4863f0784495f45857b54224",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/lockscreen/component.toml",
+   "sha256": "1ad966807a7995f3d73c204a2b5a14d4e2fe70515bd034dc6504e5682bfe7e92",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/login/component.toml",
+   "sha256": "686b0d625a4e12f029ed57998dea1cc63c0aac7dbfb979e2614fa3e550114985",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/logout/Logout.qml.in",
+   "sha256": "a51410e7a8249384a20e048b3f57d32e8f642d1c006ec873002cea076d3c520e",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/logout/component.toml",
+   "sha256": "5dcbcb375f5f6a7587e8a4280f6baf1aa53ca4ae83dbc6afda037082f73866f9",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/logout/metadata.json.in",
+   "sha256": "2179f37726c971bfb253999dd61a1ad34cf662f2c6806865cfe135964a35190b",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/logout/metadata.json.in.license",
+   "sha256": "972bca66a75ce8513507ef79dc6517fea54602fbe1fc62b374ce819e4b8ce893",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/logout/org.kde.LogoutPrompt.service.in",
+   "sha256": "e94b56e6ec1ab2e3c8c018abc2d81edce11369e8a9bef63eff41f619a6d99be8",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/logout/org.kde.LogoutPrompt.service.in.license",
+   "sha256": "4d94743c03f0e3ec22fde27be167043e4dbcbaf9733a6f6341c5cc4843dfd337",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/logout/sako-launch.sh.in",
+   "sha256": "23c728a9be2d2611495c25c9c25488a39c96cd292767c60e968d839915bb9d75",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/plymouth/box.svg.in",
+   "sha256": "a1f116529424b2fe76ea7664a87e138e703cd2eb5c9b89b6ed0f4e2bf3c5ccfb",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/plymouth/bullet.svg.in",
+   "sha256": "6f25f4fce8c7418794b9827104cceea89bb327f8a7dde958d0d75f113aaf84a9",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/plymouth/capslock.svg.in",
+   "sha256": "b704d6f822cc7a38d16ebf49d0166c612a63d6e99532f14795a3a49a37458e21",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/plymouth/component.toml",
+   "sha256": "c758460461df2b6973f523686a28916adb4e7231017b9040396c8aeee9920750",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/plymouth/entry.svg.in",
+   "sha256": "1547fa2f55504f230728a8548bc8b92a73e69d6501c0f5e4f954b05e957cf414",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/plymouth/lock.svg.in",
+   "sha256": "9e7518d6ec44abc451e3d1dec657d4f695148897325351fceb955e58a7c7638d",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/plymouth/sako.plymouth.in",
+   "sha256": "823d142b0a2fc669724ec6a98a934ec606cc65280d064428672792de4b8cc4c1",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/plymouth/sako.plymouth.in.license",
+   "sha256": "97d581312798941dc5f61dc4fd837eca1b085781974e5e487702907530bbbfbb",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/splash/Splash.qml.in",
+   "sha256": "1e129131830d6d9923bac88851d8619b1a013fa151c24d2a297fd182e5bbf3cb",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/splash/component.toml",
+   "sha256": "d37ccc6335107536cc1547d694a732ccf4e0d807e346950ce19a283684b2bafa",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/splash/defaults.in",
+   "sha256": "c524adcd5f8cd67a3027af1055ea4554fc5e60d76694f37c8c316f9f9e1a8ad6",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/splash/defaults.in.license",
+   "sha256": "65ad0812d6a66a580152a2ef8ae2523016a183f6ebc4d8c542e904dd8d4c43be",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/splash/metadata.json.in",
+   "sha256": "d7d73031feb92e50a686af79e8732ecfbaba4ae1222b0e032a5e82b9fc6fb950",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/splash/metadata.json.in.license",
+   "sha256": "972bca66a75ce8513507ef79dc6517fea54602fbe1fc62b374ce819e4b8ce893",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/wallpapers/component.toml",
+   "sha256": "a3f7ac8655bebe3ad829a89d402d751230fbf6f26a8fc5a51b0ddd9ff1c7f098",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/wallpapers/metadata.json.in",
+   "sha256": "304a0454f131faef2ecd66a3b3f1d4a99b9087c2d8f1b4254d780c408834b01c",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/wallpapers/metadata.json.in.license",
+   "sha256": "972bca66a75ce8513507ef79dc6517fea54602fbe1fc62b374ce819e4b8ce893",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/wallpapers/sako-circuit-16x10.svg.in",
+   "sha256": "c319dce7e37559595c0472e0e9a67ed6558f75384205856d7c9dc62f5ce8d24a",
+   "mode": "0o644"
+  },
+  {
+   "path": "components/wallpapers/sako-circuit-16x9.svg.in",
+   "sha256": "1e8c68e10395951450de1fc8d13db7f601067f7ed9986ae029035243deb15e7d",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/COMPATIBILITY.md",
+   "sha256": "52407b8c43b546f33e74cf3b6445907c3ed12cb80300cd4b7d0d63cce1f4871b",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/COMPONENTS.md",
+   "sha256": "3266cd9112beb5536cc98ba6521ef4b89b0d3c27369e61db17b16404ce219e28",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/INSTALL.md",
+   "sha256": "03812c4319ba63f415c399a1f53d46633996526305a313ff3d75690f235c915d",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/LICENSING.md",
+   "sha256": "de8324f1ed9edc94338b749489952a8d632e98acbde81167e59698b3c1a0ed3e",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/ROADMAP.md",
+   "sha256": "d2ba5f08abc551ee6e16721e2ac44ba5731e9aefbf5f929056ee2b59156a2a7b",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/TESTING.md",
+   "sha256": "5a6f373203e6ce7e87a3d07736c768d54bfba9b43e527d1608c5673fae917422",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/TROUBLESHOOTING.md",
+   "sha256": "b2dbe51a814211046a23f7cbf3426a333dcab36818c96e33eed798b997146e4b",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/USER_GUIDE.md",
+   "sha256": "3bcd58d08ee1ebd09e4618baa276b06a45fcd8efb3a62dc1ace4a196ec0d3bd3",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/architecture/JSON_CONTRACT.md",
+   "sha256": "d713f531e24e894e7e3638efcc986f33a0e168fb17423eddfe68fa8bf41b9d8f",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/architecture/PACKAGING.md",
+   "sha256": "542efec0f471e055c7e8b420ee8e649a40f312836b49bd798c91224e31e33b5a",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/architecture/TERMINAL_INTEGRATION.md",
+   "sha256": "60bc0e1b1b36ed38acaa6504a79fd80a7848b9e8877a1887bea0fbf6a4c66305",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/design/DESIGN_TOKENS.md",
+   "sha256": "e63c09b6c882a17dd60fd42b30397b2d11b359d8ff4a9c6f1af46bb25a55e86e",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/design/previews/splash-plymouth-vs-kde.png",
+   "sha256": "c9245774b25a06dec7468383e927231fd0b18a6fa79ffd383b6db4c8f1d8ab8e",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/design/previews/widgets-current-vs-sako.png",
+   "sha256": "a2cc9e21094513357f143cf4007c23df92087338deb8b3b0f0c25a27713b21f2",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/design/previews/widgets-high-contrast.png",
+   "sha256": "b203c9aa8a6a8e19864a932fb4d8bdb4d95cb27d0c5b390b1a1bb25f385cc327",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/recovery/LOGIN.md",
+   "sha256": "fa72e89c0af4697fc81ae9bc1f374f22af53e8f996c956b847b05f2765c77603",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/recovery/LOGOUT.md",
+   "sha256": "ac19a9ffe7df832ca0e459769439ea7deaa75289e8acf56c95f7322dc9964d70",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/recovery/PLYMOUTH.md",
+   "sha256": "6c1e73fa629650fbf4e2737f27dcdca36bf77f8e0094b8c02d04778a4ae9761c",
+   "mode": "0o644"
+  },
+  {
+   "path": "docs/recovery/README.md",
+   "sha256": "1610821f40ec8e2c89d58472f1169d2437cf026670968bcfb8f4debaf2e316d4",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/__init__.py",
+   "sha256": "63b1c16f83a768d78b3826f89e4e9f0df4eefa28011682dd2f7138025ea3572d",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/__main__.py",
+   "sha256": "9ef3e114ab0884e7989f42eb7f436f0937b725c6abb42e2d322b0b3b166299d1",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/build.py",
+   "sha256": "3f49aa64a95604bcbc3e89e75371493bc32cc1b64c8a380ebd037f6e51a1984b",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/cli.py",
+   "sha256": "bffb3df1e02d510e8a4d0bb522547aeccb9000571a9572d0708ce690d315d358",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/contrast.py",
+   "sha256": "16e20f1eb823d558d38319b2479ba9efffe19b37d018c2be4c7c6345daa2922d",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/detect.py",
+   "sha256": "e37b220c4604ab02b958adb15a22820cd7aa2e20ce046b634dd3a7ba4b87d153",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/engine.py",
+   "sha256": "5e765ef709ffbbfebbac0bbb4d68718e2e69bc4bdb4868cd0d751d4335874503",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/kconfig.py",
+   "sha256": "4977cfb84ffae7c19c16ad1cec3460609458a19e934b0708a037992b978b97ff",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/login.py",
+   "sha256": "571f8a917603d157705b16069b931d25691f57647ef186b3acb1c10f38b1039f",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/logout.py",
+   "sha256": "6005354ab460efaa695e6d2a3417e9789a28606ad60f32407225f73d6c1be41b",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/manifest.py",
+   "sha256": "436251354c7f2a132b8c80cb320fe72451abb3014d196552f775ffb286e48ce6",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/paths.py",
+   "sha256": "14f23d4b243d4095125d0eaa66133a5376e0839b725123e2d1af3deb50dc697b",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/plymouth.py",
+   "sha256": "9c5d19b77574053a9366853e97968bee4b620081cc6eb233f63932eb93a8689f",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/render.py",
+   "sha256": "45b832b35d2a52d3bb6bd6bf127285718261e557eb47544f9dc4ea6df73def3f",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/report.py",
+   "sha256": "a51650cd765a2ef82a65cf3319b9b4576edc9036560bd865159a08b55a6ccc36",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/terminal.py",
+   "sha256": "402c2e5b09cb3611711a43e96d734cf678e5aa7aea7494193f8b6bdc02303ade",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/tokens.py",
+   "sha256": "3c2577897afa0dc459ee3cb8766499fb7c8625cd21e877a2ed2496c09a259611",
+   "mode": "0o644"
+  },
+  {
+   "path": "engine/sako_theme/trust.py",
+   "sha256": "c852dc2e04d7331405840d3530b0c973b4e90d49647e24afe0aec308f7c3789e",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako-theme-manager.desktop",
+   "sha256": "eacce26e33f649b8ed2e08e546e9f28e6652b4f205521118e307996ec82d92af",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/__init__.py",
+   "sha256": "f99ffecd3616d7802d1168b9a64b1002dc2c8960f3884efabb5a61ca216d7f9f",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/__main__.py",
+   "sha256": "dd81903fda7245e8bf01eb226999970037ebf0549418c29d9c1112a5c7545b3a",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/app.py",
+   "sha256": "868f0848042d3fc398441465529e924725df13ef1b6147cc1fd1c7adf2cfda3e",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/backend.py",
+   "sha256": "c44feac6eb3c47299b1ed0e400f7b7d68a798e13cfd7b1da8092c5e8585b606e",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/fake.py",
+   "sha256": "4f671690078986dbd7d962aa710037ed21c935bf448e4d7aed8eaa9d458a201a",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/AboutPage.qml",
+   "sha256": "3b154a4714cbbd2181b45784daf0750930d744124e90113a0ca2a0ab2ea3d27b",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/BackupsPage.qml",
+   "sha256": "c70bd540ac8c0369afb11045a02d2bf733fed1957551dbe390bc27a1cd28fb26",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/CommandRow.qml",
+   "sha256": "d85f43b10998895e31449e819e37dab87a809818a8dfc8f283547c597a3ac671",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/ComponentsPage.qml",
+   "sha256": "91012824f73d39536f88fe1db6e0fc67223ec330eeed726af5edca21139d6f23",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/DiagnosticsPage.qml",
+   "sha256": "ace4cf1b0eba14486df3d21f9f96dc04e1fc3f29059982d18b3b18b4ab3a8f2c",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/Disclosure.qml",
+   "sha256": "24e00e35d075d5b26cb987f2279ab2cf5125df14d7ff5371e66ab165a5554595",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/KeyValueList.qml",
+   "sha256": "061338275e5961a766c0b1e0846eb5992322ac2f08b2520e3b4e4e91ef5325d0",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/Main.qml",
+   "sha256": "8f95e0be56329fd5618a27dcd6354ca6a46f4d0940ee8db9e942d3841a9ef48e",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/OverviewPage.qml",
+   "sha256": "b7344ed9262af88f0b7ed220681953b2ed3c7f1a2c7bdafe61c1b4aacf05486f",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/PreviewPage.qml",
+   "sha256": "4ed7a0da43cdafe6838700a1924578bfe4cf05bc1c86de77b15c4b50ece4ba01",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/RestorePage.qml",
+   "sha256": "4221f703ba6225309c06266456add4d3e75557d4884f1f0b7c73b470eeecbe9d",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/ReviewPage.qml",
+   "sha256": "be48661657377d3b737fef379b95abf99f58491ccee04314b96b744d98644a2a",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/StatusRow.qml",
+   "sha256": "9935825bdb3cc2b2c1d6eecfc01afd1e2366bb2fcbf7873c6867f14982803db7",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/qml/TerminalPage.qml",
+   "sha256": "5fd4035bcf2a2a44be5a91ec1a2baea81d381080746adca2dc92685cea25393d",
+   "mode": "0o644"
+  },
+  {
+   "path": "gui/sako_theme_manager/runner.py",
+   "sha256": "0f0f344e4aa4f4b7c254b31e8ad99800780d5ac99ddb2f5eba69bd81615744ff",
+   "mode": "0o644"
+  },
+  {
+   "path": "packaging/arch/PKGBUILD",
+   "sha256": "3e7bbe5c7ac934b1133f458ec9aea812762024a967507f299edaf57d15d2af6d",
+   "mode": "0o644"
+  },
+  {
+   "path": "tests/run.sh",
+   "sha256": "edbdf67d3f7a19460886001bd22f69c9e7705ef03800982f502889e2b1a60fe5",
+   "mode": "0o755"
+  },
+  {
+   "path": "tests/test_cli_contract.py",
+   "sha256": "82a2d06123102b8238678f648cd3805a9830c2eeffdda46ea20f61ddaa06a006",
+   "mode": "0o644"
+  },
+  {
+   "path": "tests/test_gui.py",
+   "sha256": "3751bcbf1d071ffc6b36b1ff02f139d8bdd2bbdffa3f3e8b47bba27583b871af",
+   "mode": "0o644"
+  },
+  {
+   "path": "tests/test_integration.py",
+   "sha256": "43ecf668bccaf9e172ef2eca075d66e3b6631817b4a74ec09c750479257e1602",
+   "mode": "0o644"
+  },
+  {
+   "path": "tests/test_login.py",
+   "sha256": "b00747aee0ecf32df0bc960e16cfeab313918704ab688f974f942b157944d1d3",
+   "mode": "0o644"
+  },
+  {
+   "path": "tests/test_logout.py",
+   "sha256": "9ed44d7bc4567ea3d6344a747a00ab81c5d6f436f8b336e26490165ced528ef0",
+   "mode": "0o644"
+  },
+  {
+   "path": "tests/test_plymouth.py",
+   "sha256": "1291de69d3629947c3c0f0dc096b4b37a8556943010e638cccc887537ed8b48a",
+   "mode": "0o644"
+  },
+  {
+   "path": "tests/test_real_tools.py",
+   "sha256": "09b586bf45116ac31a4cca5dbe311d742084a7245cba126261796cae72b3fd9c",
+   "mode": "0o644"
+  },
+  {
+   "path": "tests/test_trust.py",
+   "sha256": "386024f05b9fa396430ac704095c25d57b73f7930fda61f323140e6580c4ca9a",
+   "mode": "0o644"
+  },
+  {
+   "path": "tests/test_unit.py",
+   "sha256": "e9b35a7f37b40161fa5bad6520d95f5d4ddd09f625807539840ef11169e034c1",
+   "mode": "0o644"
+  },
+  {
+   "path": "tokens/sako.toml",
+   "sha256": "8ec5ae2962f8e06439354e3cc9b09feca1da3bc6c0d1f8cedf2a448505c52432",
+   "mode": "0o644"
+  },
+  {
+   "path": "tools/check-licences.py",
+   "sha256": "681fef53af7ef5b5ea56ecc9adcb6b98bc2a0a2bc685f3d99f375474a94fe2d3",
+   "mode": "0o755"
+  },
+  {
+   "path": "tools/check-package.sh",
+   "sha256": "b6bafa0ef005da6dc1811866752284c8d2a61939679ca0e76bb1b929b9aaffc4",
+   "mode": "0o755"
+  },
+  {
+   "path": "tools/check-public-tree.py",
+   "sha256": "b2b37d0ec3139517d1d8e3be7ac503d6c1d20ecca99d4a901072eecba4972e48",
+   "mode": "0o755"
+  },
+  {
+   "path": "tools/gen_icons.py",
+   "sha256": "47170fc64c8e56b75d9dd9b5a97a8f8273c4dc665f5fd515035513cd2c4b3ef2",
+   "mode": "0o755"
+  },
+  {
+   "path": "tools/gen_wallpapers.py",
+   "sha256": "1e9239ec3007b7fef2d8ed63239593f5fd462a3ac5105803ae0d413b1f6320b2",
+   "mode": "0o755"
+  },
+  {
+   "path": "tools/make-dist.sh",
+   "sha256": "b1aea33558809cc20058981fd5a172c18af85f03c7d8d18d3a55d7f699ce45ab",
+   "mode": "0o755"
+  },
+  {
+   "path": "tools/preview_boot.py",
+   "sha256": "b0fb09df2e501b36c47313283efc9da6ea091d0dda57c0b71422ea9d2da46734",
+   "mode": "0o755"
+  },
+  {
+   "path": "tools/preview_gui.py",
+   "sha256": "bedd7f42e0ae436d7d00e7a1cffb74cac74aa40d0013adf523c51b6447f4bd2f",
+   "mode": "0o755"
+  },
+  {
+   "path": "tools/preview_icons.py",
+   "sha256": "86f0a56e69b728e9487dfab21b1b8a0653b048b907b981c271093ca691a63fa7",
+   "mode": "0o755"
+  },
+  {
+   "path": "tools/preview_logout.py",
+   "sha256": "3a49347b6ffb722246c02d78dc3a0e72181212349be914156e9888190f19e975",
+   "mode": "0o755"
+  },
+  {
+   "path": "tools/preview_splash.py",
+   "sha256": "00951fb45385fb713bd94fa5f6957a2fd1f086db2820bb6587390cbf6a6d17db",
+   "mode": "0o755"
+  },
+  {
+   "path": "tools/preview_widgets.py",
+   "sha256": "45e2fc5539a70a25207cd8ca64e9b34e8c384d3596aae8c88ca6dcc453e47774",
+   "mode": "0o644"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+[Plymouth Theme]
+Name=SAKO
+Description=SAKO OS boot splash: SAKO logo and a thin progress line on the SAKO background
+ModuleName=two-step
+
+[two-step]
+Font=@@font.ui_family@@ 12
+TitleFont=@@font.ui_family@@ 24
+ImageDir=/usr/share/plymouth/themes/sako
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.62
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.30
+HorizontalAlignment=.5
+VerticalAlignment=.62
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.5
+ProgressBarHorizontalAlignment=.5
+ProgressBarVerticalAlignment=.5
+ProgressBarWidth=@@splash.bar_width@@
+ProgressBarHeight=@@splash.bar_height@@
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=@@ply:brand.background@@
+BackgroundEndColor=@@ply:brand.background@@
+ProgressBarBackgroundColor=@@ply:surface.raised@@
+ProgressBarForegroundColor=@@ply:state.focus@@
+ConsoleLogBackgroundColor=@@ply:brand.background@@
+ConsoleLogTextColor=@@ply:fg.primary@@
+DialogClearsFirmwareBackground=true
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+UseFirmwareBackground=false
+UseProgressBar=true
+
+[shutdown]
+UseEndAnimation=false
+UseFirmwareBackground=false
+UseProgressBar=false
+
+[reboot]
+UseEndAnimation=false
+UseFirmwareBackground=false
+UseProgressBar=false
+
+[updates]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Installing updates
+SubTitle=Do not turn off your computer
+
+[system-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Upgrading the system
+SubTitle=Do not turn off your computer
+
+[firmware-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Upgrading firmware
+SubTitle=Do not turn off your computer
+
+[system-reset]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Resetting the system
+SubTitle=Do not turn off your computer

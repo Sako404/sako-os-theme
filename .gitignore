@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Editor and tool artefacts
+*.swp
+*.log
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.venv/
+
+# Build output
+/build/
+/dist/
+
+# Personal overrides and machine-specific captures never belong in the repo
+local.conf
+*.local.toml
+/captures/

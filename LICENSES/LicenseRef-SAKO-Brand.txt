@@ -1,0 +1,39 @@
+SAKO brand assets licence (LicenseRef-SAKO-Brand)
+
+Copyright © 2026 Marcin Sakowski (Sako404). All rights reserved, except as
+permitted below.
+
+Covered: the SAKO logo, the SAKO symbol, the SAKO wordmark, the SAKO Theme
+Manager application icon (all sizes and the symbolic variants), and any
+image rendered from them by this project (for example the Plymouth
+watermark and the logo of the KDE splash and logout screens). The files are
+listed with this identifier in assets/LICENSES.toml.
+
+Not covered: the letters of the wordmark are glyph outlines of Noto Sans
+Bold, © Google LLC, licensed under the SIL Open Font License 1.1; nothing
+here restricts the font. Wallpapers and other artwork of the project are
+under CC BY-SA 4.0, and the code under AGPL-3.0-or-later.
+
+You may, without asking:
+
+1. use, copy and redistribute the covered files unmodified as part of
+   SAKO OS Theme, SAKO Theme Manager and SAKO Terminal Theme, including in
+   unmodified source archives and packages of them;
+2. show the logo, symbol or icon unmodified to refer to these projects,
+   for example in reviews, articles, package listings and documentation;
+3. keep the covered files in a package that only adds packaging changes
+   or bug fixes, as long as the look and the purpose of the software stay
+   the same and the package names the original project as its source.
+
+Any other modified version (a fork) must replace the covered files and the
+SAKO names before it is published. It may say that it is "based on SAKO OS
+Theme" (or SAKO Terminal Theme), but must not suggest that it is made,
+endorsed or supported by the SAKO projects.
+
+Any other use, any modification of the covered files, and their use for
+other products or services needs written permission.
+
+This licence covers copyright only. It is not a claim that any SAKO name or
+mark is a registered trade mark; see TRADEMARKS.md.
+
+THE COVERED FILES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

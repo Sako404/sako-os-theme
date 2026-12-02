@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+id = "splash"
+name = "SAKO splash and Global Theme"
+description = "Look-and-Feel package 'SAKO' (static splash screen; defaults reference Breeze + SAKO colours). Sets it as the KDE splash only; the Global Theme itself is not applied."
+scope = "user"
+version = "0.1.0"
+notes = [
+  "The package has no layout script, so choosing it in System Settings never rearranges panels.",
+  "With local.toml [logo] svg set, the private-edition logo replaces the wordmark in build/ only.",
+]
+
+[requires]
+tools = ["kwriteconfig6"]
+plasma = "6.0"
+
+[[render]]
+template = "metadata.json.in"
+output = "lookandfeel/org.sako.os.desktop/metadata.json"
+
+[[render]]
+template = "defaults.in"
+output = "lookandfeel/org.sako.os.desktop/contents/defaults"
+
+[[render]]
+template = "Splash.qml.in"
+output = "lookandfeel/org.sako.os.desktop/contents/splash/Splash.qml"
+
+[[render]]
+template = "assets:source/sako-logo.svg.in"
+output = "lookandfeel/org.sako.os.desktop/contents/splash/images/logo.svg"
+role = "logo"
+
+[[asset]]
+src = "build:lookandfeel/org.sako.os.desktop"
+dest = "data:plasma/look-and-feel/org.sako.os.desktop"
+kind = "dir"
+
+[[setting]]
+file = "ksplashrc"
+group = ["KSplash"]
+key = "Theme"
+value = "org.sako.os.desktop"
+
+[[setting]]
+file = "ksplashrc"
+group = ["KSplash"]
+key = "Engine"
+value = "KSplashQML"

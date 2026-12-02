@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{ "Name": "SAKO OS Theme contributors" }],
+        "Category": "",
+        "Description": "@@meta.slogan@@ — Breeze, tuned for SAKO",
+        "Id": "org.sako.os.desktop",
+        "License": "AGPL-3.0-or-later",
+        "Name": "SAKO",
+        "Version": "@@meta.version@@"
+    },
+    "X-Plasma-APIVersion": "2"
+}

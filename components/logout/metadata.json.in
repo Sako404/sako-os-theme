@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": {
+        "Description": "SAKO look for the logout, restart and shutdown confirmation (used only by the logout greeter)",
+        "Id": "org.sako.os.logout",
+        "License": "AGPL-3.0-or-later",
+        "Name": "SAKO logout screen",
+        "Version": "0.1.1",
+        "Website": "https://github.com/Sako404/sako-os-theme"
+    },
+    "X-Plasma-FallbackPackage": "org.kde.plasma.desktop"
+}

@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+id = "colors"
+name = "SAKO colour scheme"
+description = "Named KDE colour scheme (plus a high-contrast variant). Cyan for focus/indicators, deep blue for selection."
+scope = "user"
+version = "0.1.0"
+notes = [
+  "Removes the custom [General] AccentColor first; otherwise Plasma tints the scheme with it (verified with the real plasma-apply-colorscheme in a sandbox).",
+  "Resets [General] ColorScheme before applying: the real tool skips with 'already set' when only the scheme file changed.",
+  "Verification checks the applied colour values, not just the scheme name.",
+  "SAKO High Contrast is installed alongside and can be picked in System Settings > Colours.",
+]
+
+[requires]
+tools = ["plasma-apply-colorscheme", "kwriteconfig6"]
+plasma = "6.0"
+
+[[render]]
+template = "SAKO.colors.in"
+output = "colors/SAKO.colors"
+
+[[render]]
+template = "SAKO.colors.in"
+output = "colors/SAKO-HighContrast.colors"
+variant = "high_contrast"
+
+[[asset]]
+src = "build:colors/SAKO.colors"
+dest = "data:color-schemes/SAKO.colors"
+
+[[asset]]
+src = "build:colors/SAKO-HighContrast.colors"
+dest = "data:color-schemes/SAKO-HighContrast.colors"
+
+[[setting]]
+file = "kdeglobals"
+group = ["General"]
+key = "AccentColor"
+delete = true
+
+[[setting]]
+file = "kdeglobals"
+group = ["General"]
+key = "accentColorFromWallpaper"
+delete = true
+
+[[action]]
+tool = "plasma-apply-colorscheme"
+args = ["SAKO"]
+reset = { file = "kdeglobals", group = ["General"], key = "ColorScheme" }
+
+[capture]
+keys = [
+  { file = "kdeglobals", group = ["General"], key = "ColorScheme" },
+  { file = "kdeglobals", group = ["General"], key = "ColorSchemeHash" },
+  { file = "kdeglobals", group = ["General"], key = "LastUsedCustomAccentColor" },
+  { file = "kdeglobals", group = ["KDE"], key = "contrast" },
+  { file = "kdeglobals", group = ["KDE"], key = "frameContrast" },
+]
+groups = [
+  { file = "kdeglobals", group = ["ColorEffects:Disabled"] },
+  { file = "kdeglobals", group = ["ColorEffects:Inactive"] },
+  { file = "kdeglobals", group = ["Colors:Button"] },
+  { file = "kdeglobals", group = ["Colors:Complementary"] },
+  { file = "kdeglobals", group = ["Colors:Header"] },
+  { file = "kdeglobals", group = ["Colors:Header", "Inactive"] },
+  { file = "kdeglobals", group = ["Colors:Selection"] },
+  { file = "kdeglobals", group = ["Colors:Tooltip"] },
+  { file = "kdeglobals", group = ["Colors:View"] },
+  { file = "kdeglobals", group = ["Colors:Window"] },
+  { file = "kdeglobals", group = ["WM"] },
+]
+# Whole-file copies for manual recovery only (never restored automatically).
+files = ["config:kdeglobals", "config:Trolltech.conf", "config:gtk-3.0/colors.css", "config:gtk-4.0/colors.css"]
+
+[verify]
+keys = [
+  { file = "kdeglobals", group = ["General"], key = "ColorScheme", equals = "SAKO" },
+  { file = "kdeglobals", group = ["Colors:View"], key = "DecorationFocus", equals = "@@rgb:state.focus@@" },
+  { file = "kdeglobals", group = ["Colors:View"], key = "BackgroundNormal", equals = "@@rgb:surface.view@@" },
+  { file = "kdeglobals", group = ["Colors:Window"], key = "BackgroundNormal", equals = "@@rgb:surface.window@@" },
+  { file = "kdeglobals", group = ["Colors:Selection"], key = "BackgroundNormal", equals = "@@rgb:state.selection_bg@@" },
+  { file = "kdeglobals", group = ["Colors:View"], key = "ForegroundNormal", equals = "@@rgb:fg.primary@@" },
+]

@@ -1,0 +1,107 @@
+/*
+    SPDX-License-Identifier: AGPL-3.0-or-later
+    SAKO startup splash. Rendered from tokens/sako.toml; do not edit the
+    generated copy. Static composition: logo, a thin progress line, slogan.
+    Motion follows the user's global animation speed (none when disabled).
+*/
+
+import QtQuick
+import org.kde.kirigami as Kirigami
+
+Rectangle {
+    id: root
+    color: "@@hex:brand.background@@"
+
+    // Set by ksplashqml: 1..6 while the session starts.
+    property int stage: 0
+    readonly property int lastStage: 6
+
+    // Same geometry as the Plymouth theme ([splash] tokens), in logical
+    // pixels: identical to Plymouth at Plasma scale 1 and 2; with a
+    // fractional scale (e.g. 1.2) everything is that much larger, keeping the
+    // same proportions. (A physical-size correction was tried: under Wayland
+    // with fractional scaling Screen.devicePixelRatio does not report the
+    // fraction, so it cannot be done reliably. VM check 2026-11-14.)
+    readonly property real px: 1
+
+    Item {
+        id: content
+        anchors.fill: parent
+        opacity: 0
+
+        // Progress line on the vertical centre of the screen.
+        Rectangle {
+            id: track
+            anchors.centerIn: parent
+            width: Math.round(@@splash.bar_width@@ * root.px)
+            height: Math.max(1, Math.round(@@splash.bar_height@@ * root.px))
+            radius: height / 2
+            color: "@@hex:surface.raised@@"
+
+            Rectangle {
+                id: progress
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                height: parent.height
+                radius: parent.radius
+                color: "@@hex:state.focus@@"
+                width: parent.width * Math.min(1, Math.max(0, root.stage) / root.lastStage)
+                Behavior on width {
+                    NumberAnimation {
+                        duration: Kirigami.Units.longDuration
+                        easing.type: Easing.OutCubic
+                    }
+                }
+            }
+        }
+
+        // Logo above the line, `gap` px between them.
+        Image {
+            id: logo
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: track.top
+            anchors.bottomMargin: Math.round(@@splash.gap@@ * root.px)
+            source: "images/logo.svg"
+            asynchronous: true
+            fillMode: Image.PreserveAspectFit
+            width: Math.round(@@splash.logo_width@@ * root.px)
+            height: width * (implicitHeight > 0 ? implicitHeight / implicitWidth : 64 / 230.21)
+            sourceSize.width: width * 2
+            smooth: true
+            Accessible.name: "SAKO"
+            Accessible.role: Accessible.Graphic
+        }
+
+        Text {
+            anchors.bottom: parent.bottom
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottomMargin: Math.round(@@splash.slogan_margin@@ * root.px)
+            text: "@@meta.slogan@@"
+            color: "@@hex:brand.slate@@"
+            font.pointSize: Kirigami.Theme.smallFont.pointSize
+            textFormat: Text.PlainText
+            Accessible.name: text
+            Accessible.role: Accessible.StaticText
+        }
+    }
+
+    OpacityAnimator {
+        id: intro
+        target: content
+        from: 0
+        to: 1
+        duration: Kirigami.Units.longDuration
+        easing.type: Easing.OutCubic
+        running: false
+    }
+
+    onStageChanged: {
+        if (stage >= 1 && content.opacity === 0) {
+            if (Kirigami.Units.longDuration > 1) {
+                intro.running = true;
+            } else {
+                content.opacity = 1;
+            }
+        }
+    }
+}

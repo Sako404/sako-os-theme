@@ -1,0 +1,124 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Maintainer: Marcin Sakowski (Sako404) <76829133+Sako404@users.noreply.github.com>
+# Arch / CachyOS packages for SAKO OS Theme (GitHub Releases; kept AUR-ready).
+#
+#   tools/make-dist.sh            # in the public tree: release archive + SHA256SUMS in dist/
+#   cd dist && makepkg            # builds both packages
+#
+# Two packages from one source:
+#   sako-os-theme       engine, `sako-theme` CLI, components, tokens, artwork
+#   sako-theme-manager  the GUI (PySide6 + Kirigami), launcher, icons
+# The CLI works without the GUI's Qt dependencies. SAKO Terminal Theme is a
+# separate project and is only an optional dependency here.
+#
+# Layout: everything under /usr/share/sako-os-theme (Python package next to its
+# data, so it does not depend on the Python minor version); /usr/bin entries
+# are symlinks. An installed copy never writes next to itself: generated files
+# go to ~/.cache/sako-os-theme/build (see docs/architecture/PACKAGING.md).
+
+pkgbase=sako-os-theme
+pkgname=(sako-os-theme sako-theme-manager)
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="SAKO OS Theme: appearance system for KDE Plasma 6 (CachyOS)"
+arch=(any)
+url="https://github.com/Sako404/sako-os-theme"
+license=('AGPL-3.0-or-later' 'CC-BY-SA-4.0' 'LicenseRef-SAKO-Brand')
+makedepends=(python librsvg imagemagick)
+checkdepends=(python kconfig)
+# The release archive made by tools/make-dist.sh from the public tree. For an
+# AUR variant: source=("$url/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
+# with the checksum from the release's signed SHA256SUMS, not from the same
+# download.
+source=("$pkgbase-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgbase-$pkgver"
+  # App icons (optical sizes, @2x, symbolic) from the approved sources.
+  python3 -I tools/gen_icons.py build
+  # Raster output (wallpapers up to 5K, splash/boot images), rendered once
+  # here. The engine uses it when the source digest matches, so users do not
+  # wait ~25 s on the first preview and need no ImageMagick.
+  rm -rf "$srcdir/prebuild"
+  HOME="$srcdir/prebuild/home" XDG_CACHE_HOME="$srcdir/prebuild/cache" \
+    XDG_CONFIG_HOME="$srcdir/prebuild/config" python3 -I bin/sako-theme build --all >/dev/null
+}
+
+check() {
+  cd "$pkgbase-$pkgver"
+  # Unit, isolated integration, JSON contract, the sandboxed system helpers
+  # (Plymouth, login, code origin) and the logout launcher, plus the WCAG
+  # contrast contract and the licence register. Every suite isolates HOME,
+  # XDG_* and D-Bus itself; nothing touches the builder's desktop or /.
+  export HOME="$srcdir/home" XDG_CACHE_HOME="$srcdir/home/.cache" \
+         XDG_CONFIG_HOME="$srcdir/home/.config" XDG_STATE_HOME="$srcdir/home/.local/state" \
+         XDG_DATA_HOME="$srcdir/home/.local/share"
+  mkdir -p "$HOME"
+  local t
+  for t in unit integration cli_contract plymouth login trust logout; do
+    python3 -I "tests/test_$t.py"
+  done
+  python3 -I bin/sako-theme contrast >/dev/null
+  python3 -I tools/check-licences.py .
+}
+
+package_sako-os-theme() {
+  pkgdesc="SAKO OS Theme: colours, wallpaper, cursor, font, splash and lock screen for KDE Plasma 6 (CLI and engine)"
+  depends=(python plasma-workspace kconfig breeze librsvg dbus)
+  optdepends=('ttf-jetbrains-mono: monospace font component'
+              'imagemagick: only to re-render wallpapers if the tokens are changed locally'
+              'sako-theme-manager: graphical interface'
+              'plymouth: SAKO boot screen (system component, separate privileged step)')
+  cd "$pkgbase-$pkgver"
+  local share="$pkgdir/usr/share/sako-os-theme"
+  install -d "$share/bin" "$share/engine"
+  install -m755 bin/sako-theme "$share/bin/sako-theme"
+  cp -r --no-preserve=ownership engine/sako_theme "$share/engine/"
+  cp -r --no-preserve=ownership components tokens "$share/"
+  install -d "$share/assets"
+  cp -r --no-preserve=ownership assets/source assets/LICENSES.toml "$share/assets/"
+  cp -r --no-preserve=ownership "$srcdir/prebuild/cache/sako-os-theme/build" "$share/prebuilt"
+  find "$share/prebuilt/.cache" -maxdepth 1 -type f -delete   # temporary SVG/PNG, keep stamps
+  find "$share" -name __pycache__ -prune -exec rm -rf {} +
+  # Byte-code owned by the package; otherwise a run as root (sudo sako-theme
+  # system ...) would leave unowned __pycache__ files under /usr.
+  python3 -m compileall -q -s "$pkgdir" -p / "$share/engine"
+  install -d "$pkgdir/usr/bin"
+  ln -s /usr/share/sako-os-theme/bin/sako-theme "$pkgdir/usr/bin/sako-theme"
+
+  # Documentation with the same layout as docs/ (paths printed by the
+  # program are relative to it; tools/check-package.sh verifies them).
+  local doc="$pkgdir/usr/share/doc/sako-os-theme"
+  install -Dm644 README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md -t "$doc/"
+  (cd docs && find . -path ./private -prune -o -type f -name '*.md' -exec install -Dm644 {} "$doc/{}" \;)
+  _licences
+}
+
+_licences() {
+  local lic="$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 LICENSE TRADEMARKS.md docs/LICENSING.md assets/LICENSES.toml -t "$lic/"
+  install -Dm644 LICENSES/* -t "$lic/LICENSES/"
+}
+
+package_sako-theme-manager() {
+  pkgdesc="SAKO Theme Manager: plan, apply and restore the SAKO OS Theme (GUI)"
+  depends=("sako-os-theme=$pkgver" pyside6 kirigami qqc2-desktop-style)
+  optdepends=('sako-terminal-theme: Fish + Starship prompt (separate project), shown on the Terminal Theme page')
+  cd "$pkgbase-$pkgver"
+  local share="$pkgdir/usr/share/sako-os-theme"
+  install -d "$share/bin" "$share/gui"
+  install -m755 bin/sako-theme-manager "$share/bin/sako-theme-manager"
+  cp -r --no-preserve=ownership gui/sako_theme_manager "$share/gui/"
+  find "$share" -name __pycache__ -prune -exec rm -rf {} +
+  python3 -m compileall -q -s "$pkgdir" -p / "$share/gui"
+  install -d "$pkgdir/usr/bin"
+  ln -s /usr/share/sako-os-theme/bin/sako-theme-manager "$pkgdir/usr/bin/sako-theme-manager"
+
+  install -Dm644 gui/sako-theme-manager.desktop "$pkgdir/usr/share/applications/sako-theme-manager.desktop"
+  local d
+  for d in build/icons/hicolor/*/apps; do
+    install -Dm644 "$d"/* -t "$pkgdir/usr/share/icons/hicolor/${d#build/icons/hicolor/}"
+  done
+  _licences
+}

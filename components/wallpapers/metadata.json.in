@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "SAKO OS Theme contributors" }],
+        "Id": "SAKO-OS",
+        "License": "CC-BY-SA-4.0",
+        "Name": "SAKO Circuit"
+    }
+}

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+id = "fonts"
+name = "Monospace font"
+description = "Sets the KDE fixed-width font to JetBrains Mono (matches SAKO Terminal Theme). UI font stays Noto Sans."
+scope = "user"
+version = "0.1.0"
+optional = true
+notes = [
+  "Cosmetic: aligns the KDE fixed-width font with the terminal theme; the UI font is unchanged.",
+  "Uses the first installed family from font.mono_families; blocked if none is installed (no package installation).",
+]
+
+[requires]
+tools = ["kwriteconfig6"]
+
+[[setting]]
+file = "kdeglobals"
+group = ["General"]
+key = "fixed"
+value = "@@font.mono_installed@@,@@font.mono_size@@,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+notify = true
+
+[capture]
+files = ["config:kdeglobals"]

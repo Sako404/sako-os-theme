@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Launcher: runs SAKO Theme Manager from the repository without installation.
+Starting it changes nothing; every change needs a reviewed plan and a confirmation."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "gui"))
+
+try:
+    from sako_theme_manager.app import main  # noqa: E402
+except ImportError as exc:  # PySide6 missing: say what to install, no traceback
+    print(f"SAKO Theme Manager cannot start: {exc.name or exc} is not installed.\n"
+          "On CachyOS/Arch install: pyside6 kirigami qqc2-desktop-style "
+          "(the sako-theme-manager package depends on them).\n"
+          "The command-line tool 'sako-theme' works without them.", file=sys.stderr)
+    sys.exit(1)
+
+sys.exit(main())

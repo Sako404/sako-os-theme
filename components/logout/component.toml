@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+id = "logout"
+name = "SAKO logout screen"
+description = "SAKO background and logo for KDE's logout, restart and shutdown confirmation, on every monitor. KDE's own buttons, keys, countdown and actions are kept unchanged."
+scope = "user"
+version = "0.1.1"
+optional = true
+explicit = true
+notes = [
+  "Installs a Plasma shell package used only by the logout screen, plus a per-user D-Bus service file that starts KDE's own greeter with that package. plasmashell, panels and desktops are not touched.",
+  "If anything it relies on is missing or KDE's logout screen changes, the screen falls back to KDE's default look by itself (see docs/recovery/LOGOUT.md).",
+  "Takes effect at the next logout prompt; restore returns to KDE's own service file.",
+  "Rendered preview on several screen sizes and scales, nothing connected to the session: tools/preview_logout.py (checkout only).",
+]
+
+[requires]
+tools = ["dbus-send"]
+plasma = "6.8"
+probe = "kde-logout"
+
+[[render]]
+template = "metadata.json.in"
+output = "logout/org.sako.os.logout/metadata.json"
+
+[[render]]
+template = "Logout.qml.in"
+output = "logout/org.sako.os.logout/contents/logout/Logout.qml"
+
+[[render]]
+template = "assets:source/sako-logo.svg.in"
+output = "logout/org.sako.os.logout/contents/logout/images/logo.svg"
+role = "logo"
+
+[[render]]
+template = "sako-launch.sh.in"
+output = "logout/org.sako.os.logout/sako-launch.sh"
+
+[[render]]
+template = "org.kde.LogoutPrompt.service.in"
+output = "logout/org.kde.LogoutPrompt.service"
+
+# Package first: the service file never points at a launcher that is not
+# there yet (it would still fall back to KDE's greeter).
+[[asset]]
+src = "build:logout/org.sako.os.logout"
+dest = "data:plasma/shells/org.sako.os.logout"
+kind = "dir"
+
+[[asset]]
+src = "build:logout/org.kde.LogoutPrompt.service"
+dest = "data:dbus-1/services/org.kde.LogoutPrompt.service"
+kind = "file"
+
+# The session bus watches its service folders only if they existed when it
+# last read its configuration; ~/.local/share/dbus-1/services usually does
+# not. One reload makes the new file count now (VM 2026-12-01). Removing the
+# file later is noticed without a reload.
+[[action]]
+tool = "dbus-send"
+args = ["--session", "--type=method_call", "--dest=org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus.ReloadConfig"]

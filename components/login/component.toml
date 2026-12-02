@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+id = "login"
+name = "SAKO login screen (Plasma Login Manager)"
+description = "SAKO wallpaper on the Plasma Login Manager greeter and your Plasma settings (colours, fonts, cursor, keyboard, displays) synced to it, as KDE's Login Screen settings do. System scope: only with 'sudo sako-theme system login apply'."
+scope = "system"
+version = "0.1.0"
+notes = [
+  "Never part of 'install --all': the user-level engine refuses system components.",
+  "Install the user-level 'wallpapers' (and usually 'colors') component first; the greeter gets a copy.",
+  "The greeter QML is not changed; only KDE's own settings mechanism is used. Recovery: docs/recovery/LOGIN.md.",
+]
+
+[system]
+helper = "login"

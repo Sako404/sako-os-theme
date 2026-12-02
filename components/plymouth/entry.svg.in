@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0
+     Plymouth password field (original). Colours from tokens. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="305" height="34" viewBox="0 0 305 34">
+  <rect x="1" y="1" width="303" height="32" rx="5" fill="@@surface.view@@" stroke="@@state.focus@@" stroke-width="1.5"/>
+</svg>

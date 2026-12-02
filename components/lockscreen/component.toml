@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+id = "lockscreen"
+name = "Lock screen wallpaper"
+description = "Uses the SAKO wallpaper package on the Breeze lock screen. The lock screen QML itself is not changed."
+scope = "user"
+version = "0.1.0"
+depends_on = ["wallpapers"]
+notes = ["Custom lock-screen QML is deliberately out of scope: it is security-sensitive."]
+
+[requires]
+tools = ["kwriteconfig6"]
+
+[[setting]]
+file = "kscreenlockerrc"
+group = ["Greeter"]
+key = "WallpaperPlugin"
+value = "org.kde.image"
+
+[[setting]]
+file = "kscreenlockerrc"
+group = ["Greeter", "Wallpaper", "org.kde.image", "General"]
+key = "Image"
+value = "file://@@path.data_home@@/wallpapers/SAKO-OS/"
+
+[[setting]]
+file = "kscreenlockerrc"
+group = ["Greeter", "Wallpaper", "org.kde.image", "General"]
+key = "PreviewImage"
+value = "file://@@path.data_home@@/wallpapers/SAKO-OS/"
+
+[capture]
+groups = [{ file = "kscreenlockerrc", group = ["Greeter", "Wallpaper", "org.kde.image", "General"] }]
+files = ["config:kscreenlockerrc"]

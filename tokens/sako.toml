@@ -1,0 +1,249 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# SAKO OS Theme — canonical design tokens (Single Source of Truth)
+#
+# Every generated artefact (colour schemes, wallpapers, splash, CLI colours)
+# is rendered from this file. Never hard-code a palette value elsewhere.
+# Values may reference other tokens as "{group.name}".
+#
+# Brand core values match sako-terminal-theme/config/theme.conf. That project
+# owns the terminal palette; this file owns everything else.
+
+[meta]
+name = "SAKO OS Theme"
+slogan = "Build • Automate • Solve"
+version = "0.1.0"
+# KDE colour scheme identity; the high-contrast variant overrides both.
+scheme_id = "SAKO"
+scheme_name = "SAKO"
+
+[brand]
+background = "#0B1118"
+cyan = "#00A6C8"
+deep_blue = "#0D567A"
+slate = "#94A3B8"
+purple = "#8B5CF6"
+
+[surface]
+base = "{brand.background}"
+view = "#0E151D"
+window = "#121A23"
+raised = "#1A222D"
+raised_hover = "#222C39"
+alternate = "#16202A"
+
+[fg]
+primary = "#E2E8F0"
+secondary = "{brand.slate}"
+disabled = "#64748B"
+on_fill = "#FFFFFF"
+on_cyan = "{brand.background}"
+
+[state]
+focus = "{brand.cyan}"
+hover = "{brand.cyan}"
+# Selection colour, measured on a real Plasma 6.8 session (VM, 2026-11-13):
+# Breeze paints the selection outline in item views at ~87 % opacity, so the
+# outline's real contrast is lower than the token's. #0E6E96 rendered at
+# 2.75:1 (calculated 2.72). #1178A3 gives 3.10:1 rendered and 4.95:1 for
+# white text. brand.deep_blue (#0D567A) stays the brand colour.
+selection_bg = "#1178A3"
+selection_bg_inactive = "#16384D"
+link = "#38BDF8"
+link_visited = "#A78BFA"
+negative = "#F87171"
+neutral = "#FBBF24"
+positive = "#4ADE80"
+
+[font]
+ui_family = "Noto Sans"
+ui_size = 10
+# First installed family wins (fontconfig family names).
+mono_families = ["JetBrains Mono", "JetBrainsMono Nerd Font"]
+mono_size = 10
+
+[motion]
+fast_ms = 100
+normal_ms = 200
+splash_fade_ms = 250
+
+# Boot and session splash geometry, shared by Plymouth (components/plymouth)
+# and the KDE splash (components/splash), in pixels at scale 1. Both put the
+# progress line on the vertical centre of the screen and the logo above it,
+# so the composition stays identical when Plymouth hands over to KDE.
+# Values taken from the approved KDE splash (Noto Sans 10 gridUnit = 18 px:
+# logo 21 units, line 14 units, gap 2 units).
+[splash]
+logo_width = 378
+gap = 36
+bar_width = 252
+bar_height = 2
+slogan_margin = 36
+
+[radius]
+small = 3
+medium = 6
+large = 12
+
+# High-contrast variant: overrides only. Everything else inherits.
+[variant.high_contrast]
+"meta.scheme_id" = "SAKO-HighContrast"
+"meta.scheme_name" = "SAKO High Contrast"
+"surface.view" = "#000000"
+"surface.window" = "#05080C"
+"surface.raised" = "#111821"
+"surface.raised_hover" = "#1B2430"
+"surface.alternate" = "#0B1118"
+"fg.primary" = "#FFFFFF"
+"fg.secondary" = "#CBD5E1"
+"fg.disabled" = "#94A3B8"
+"state.focus" = "#22D3EE"
+"state.hover" = "#22D3EE"
+"state.selection_bg" = "#0377B0"
+"state.selection_bg_inactive" = "#1E3A4F"
+
+# Contrast contract. Tests fail if any pair drops below `min` in any variant.
+# 4.5 = WCAG AA text, 3.0 = WCAG 1.4.11 non-text (indicators, outlines).
+[[contrast]]
+fg = "fg.primary"
+bg = "surface.view"
+min = 7.0
+role = "body text in views"
+
+[[contrast]]
+fg = "fg.primary"
+bg = "surface.window"
+min = 7.0
+role = "body text in windows"
+
+[[contrast]]
+fg = "fg.primary"
+bg = "surface.raised_hover"
+min = 4.5
+role = "text on hovered buttons"
+
+[[contrast]]
+fg = "fg.secondary"
+bg = "surface.window"
+min = 4.5
+role = "secondary text"
+
+[[contrast]]
+fg = "fg.secondary"
+bg = "surface.view"
+min = 4.5
+role = "secondary text in views"
+
+[[contrast]]
+fg = "state.focus"
+bg = "surface.window"
+min = 3.0
+role = "focus ring on window"
+
+[[contrast]]
+fg = "state.focus"
+bg = "surface.view"
+min = 3.0
+role = "focus ring in views"
+
+[[contrast]]
+fg = "state.focus"
+bg = "surface.raised_hover"
+min = 3.0
+role = "focus ring on hovered button"
+
+[[contrast]]
+fg = "fg.on_fill"
+bg = "state.selection_bg"
+min = 4.5
+role = "text on solid selection"
+
+[[contrast]]
+fg = "state.selection_bg"
+bg = "surface.view"
+min = 3.0
+alpha = 0.87
+role = "selection outline in item views, as rendered by Breeze (alpha measured)"
+
+[[contrast]]
+fg = "state.selection_bg"
+bg = "surface.raised"
+min = 3.0
+role = "keyboard focus frame on buttons (Breeze draws it in the selection colour; measured 3.23:1 in VM)"
+
+[[contrast]]
+fg = "state.selection_bg"
+bg = "surface.window"
+min = 3.0
+role = "keyboard focus frame on window-level controls (selection colour)"
+
+[[contrast]]
+fg = "fg.on_fill"
+bg = "state.selection_bg_inactive"
+min = 4.5
+role = "text on inactive selection"
+
+[[contrast]]
+fg = "fg.on_fill"
+bg = "brand.deep_blue"
+min = 4.5
+role = "text on deep-blue fills"
+
+[[contrast]]
+fg = "fg.on_cyan"
+bg = "brand.cyan"
+min = 4.5
+role = "text on cyan"
+
+[[contrast]]
+fg = "state.link"
+bg = "surface.window"
+min = 4.5
+role = "links"
+
+[[contrast]]
+fg = "state.link_visited"
+bg = "surface.window"
+min = 4.5
+role = "visited links"
+
+[[contrast]]
+fg = "state.negative"
+bg = "surface.view"
+min = 4.5
+role = "error text"
+
+[[contrast]]
+fg = "state.neutral"
+bg = "surface.view"
+min = 4.5
+role = "warning text"
+
+[[contrast]]
+fg = "state.positive"
+bg = "surface.view"
+min = 4.5
+role = "success text"
+
+[[contrast]]
+fg = "brand.slate"
+bg = "brand.background"
+min = 4.5
+role = "slogan on splash"
+
+[[contrast]]
+fg = "fg.disabled"
+bg = "surface.window"
+min = 3.0
+role = "disabled text (exempt from WCAG, kept readable)"
+
+# Known-failing pairs: documented so nobody uses them. Tests assert they stay
+# below the threshold, i.e. the rule "never do this" is still true.
+[[forbidden]]
+fg = "fg.on_fill"
+bg = "brand.cyan"
+role = "white text on cyan"
+
+[[forbidden]]
+fg = "brand.deep_blue"
+bg = "surface.window"
+role = "deep blue as an indicator line"

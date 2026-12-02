@@ -1,0 +1,106 @@
+/*
+    SPDX-License-Identifier: AGPL-3.0-or-later
+    SAKO logout, restart and shutdown confirmation. Rendered from
+    tokens/sako.toml; do not edit the generated copy.
+
+    The base type is KDE's own Logout.qml from the default Plasma shell, so
+    its buttons, keyboard navigation, Escape, click-outside-to-cancel, the
+    countdown and every action stay exactly as KDE ships them. This file
+    only paints underneath KDE's controls: the SAKO background, logo, a thin
+    accent line and the slogan, on every screen (KDE shows its controls on
+    the screen under the pointer and nothing on the others).
+
+    If this file fails to load, the greeter falls back to KDE's own look.
+*/
+
+import QtQuick
+import org.kde.kirigami as Kirigami
+import "file:///usr/share/plasma/shells/org.kde.plasma.desktop/contents/logout" as Kde
+
+Kde.Logout {
+    id: sako
+
+    // KDE's avatar box ends at the vertical centre and is gridUnit * 9 high
+    // (LogoutControls.qml); the logo stays in the band above it, so it never
+    // covers KDE's controls whatever the resolution or scale.
+    readonly property real controlsTop: height / 2 - Kirigami.Units.gridUnit * 9
+    readonly property real band: controlsTop - Kirigami.Units.gridUnit * 2
+    // Aspect from the logo file's natural size (logoProbe has no width or
+    // sourceSize of its own). Reading it from the displayed logo instead made
+    // a binding loop: its implicit size follows sourceSize, which follows the
+    // width computed from this aspect (host observation O2, 2026-12-01).
+    readonly property real logoAspect: logoProbe.implicitWidth > 0
+        ? logoProbe.implicitHeight / logoProbe.implicitWidth : 64 / 230.21
+    // Same logo width as the boot and KDE splash ([splash] tokens), smaller
+    // only when the band is too short or the screen too narrow.
+    readonly property real logoWidth: Math.min(@@splash.logo_width@@, width * 0.6, band * 0.6 / logoAspect)
+    readonly property real s: logoWidth / @@splash.logo_width@@
+
+    // Opaque: replaces KDE's 85 % black over the blurred desktop, so every
+    // monitor shows the same SAKO background. Takes no mouse input: a click
+    // on the background still reaches KDE's cancel area below.
+    Rectangle {
+        objectName: "sakoBackground"
+        anchors.fill: parent
+        color: "@@hex:brand.background@@"
+    }
+
+    Image {
+        id: logoProbe
+        source: "images/logo.svg"
+        visible: false
+    }
+
+    Item {
+        id: brand
+        objectName: "sakoBrand"
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: sako.logoWidth
+        height: logo.height + line.anchors.topMargin + line.height
+        y: Math.round(Math.max(Kirigami.Units.gridUnit, (sako.band - height) / 2))
+        // Too little room (tiny window): KDE's controls win.
+        visible: sako.logoWidth >= @@splash.logo_width@@ / 4
+
+        Image {
+            id: logo
+            objectName: "sakoLogo"
+            anchors.top: parent.top
+            anchors.horizontalCenter: parent.horizontalCenter
+            source: "images/logo.svg"
+            fillMode: Image.PreserveAspectFit
+            width: sako.logoWidth
+            height: Math.round(width * sako.logoAspect)
+            sourceSize.width: width * 2
+            smooth: true
+            Accessible.name: "SAKO"
+            Accessible.role: Accessible.Graphic
+        }
+
+        Rectangle {
+            id: line
+            anchors.top: logo.bottom
+            anchors.topMargin: Math.round(@@splash.gap@@ * sako.s)
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: Math.round(@@splash.bar_width@@ * sako.s)
+            height: Math.max(1, @@splash.bar_height@@)
+            radius: height / 2
+            color: "@@hex:state.focus@@"
+        }
+    }
+
+    Text {
+        id: slogan
+        objectName: "sakoSlogan"
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottomMargin: @@splash.slogan_margin@@
+        text: "@@meta.slogan@@"
+        color: "@@hex:brand.slate@@"
+        font.pointSize: Kirigami.Theme.smallFont.pointSize
+        textFormat: Text.PlainText
+        // Below KDE's buttons only where there is room for both.
+        visible: sako.height / 2 + Kirigami.Units.gridUnit * 12 < sako.height - anchors.bottomMargin - height
+        Accessible.name: text
+        Accessible.role: Accessible.StaticText
+    }
+}
