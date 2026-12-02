@@ -18,7 +18,8 @@ TREE defaults to this tree. Generic checks (always):
 
 With --rules (the maintainer's private scrub list) every `scrub` pattern
 is applied as well. --repo checks a git checkout of the public repository
-(CI): its .git directory is expected and skipped. Prints one line per finding; exit 1 if any.
+(CI, maintainers): its .git directory is expected and skipped, and so are
+files git ignores (they cannot be published by accident). Prints one line per finding; exit 1 if any.
 """
 
 from __future__ import annotations
@@ -122,6 +123,11 @@ def main(argv: list[str]) -> int:
         if not in_repo:
             problems.append(".git: a public tree is exported without git history")
         files = [f for f in files if f.parts[0] != ".git"]
+        if in_repo and files:
+            import subprocess
+            ignored = subprocess.run(["git", "-C", str(root), "check-ignore", "--no-index", "--stdin", "-z"],
+                                     input="\0".join(map(str, files)), capture_output=True, text=True).stdout
+            files = [f for f in files if str(f) not in set(ignored.split("\0"))]
 
     manifest_file = root / ".public-manifest.json"
     if manifest_file.is_file():
