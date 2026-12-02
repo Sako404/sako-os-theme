@@ -1,6 +1,6 @@
 {
  "format": 1,
- "source_date_epoch": 1796235829,
+ "source_date_epoch": 1796238213,
  "files": [
   {
    "path": ".github/workflows/ci.yml",
@@ -385,11 +385,6 @@
   {
    "path": "docs/images/logout.png",
    "sha256": "8caa7bcb2fe5b65455b02a51b073bcbc14ff572e0951fa05e545bc2c7d71e0ef",
-   "mode": "0o644"
-  },
-  {
-   "path": "docs/images/manager-backups.png",
-   "sha256": "7a66e2f8b4575d0961009dc0cee0f9242eb9b2d6a8ecc03f0859f51240672911",
    "mode": "0o644"
   },
   {
