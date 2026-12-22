@@ -26,14 +26,14 @@ jobs:
         run: |
           pacman -Syu --noconfirm --needed git base-devel python kconfig plasma-workspace breeze librsvg \
             imagemagick dbus pyside6 kirigami qqc2-desktop-style plasma-desktop ttf-jetbrains-mono shellcheck fish starship
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Licences and SPDX
         run: python3 -I tools/check-licences.py .
       - name: Public tree (inventory, secrets, metadata, links)
         run: python3 -I tools/check-public-tree.py . --repo
       - name: ShellCheck
         run: shellcheck tools/*.sh tests/run.sh
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: Sako404/sako-terminal-theme
           ref: ${{ env.TERMINAL_THEME_REF }}
@@ -57,7 +57,7 @@ jobs:
             && tools/make-dist.sh >/dev/null && test "$sum1" = "$(cut -d" " -f1 dist/SHA256SUMS)"'
       - name: Checksums of every artefact
         run: cd dist && sha256sum sako-os-theme-*.tar.gz *.pkg.tar.zst > SHA256SUMS && cat SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-candidate
           path: |
